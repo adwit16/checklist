@@ -1,130 +1,165 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-t="auto">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Routines">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#000000">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Routines</title>
 <style>
-:root{--bg:#111;--card:#1c1c1e;--text:#f2f2f7;--dim:#8e8e93;--accent:#30d158;--line:#2c2c2e}
-@media(prefers-color-scheme:light){:root{--bg:#f2f2f7;--card:#fff;--text:#000;--dim:#6c6c70;--line:#e5e5ea}}
+:root{--bg:#000;--card:#1c1c1e;--text:#f2f2f7;--dim:#8e8e93;--line:#2c2c2e;--g:#30d158;--r:#ff453a}
+html[data-t=light]{--bg:#f2f2f7;--card:#fff;--text:#000;--dim:#6c6c70;--line:#e5e5ea}
+@media(prefers-color-scheme:light){html[data-t=auto]{--bg:#f2f2f7;--card:#fff;--text:#000;--dim:#6c6c70;--line:#e5e5ea}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,system-ui,sans-serif;
-padding:env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 24px)}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:16px 0 8px}
-.tab{flex:none;padding:8px 14px;border-radius:20px;background:var(--card);color:var(--dim);border:0;font:inherit}
-.tab.on{background:var(--accent);color:#000;font-weight:600}
-h1{margin:12px 0 4px;font-size:28px}
-.meta{color:var(--dim);margin-bottom:12px}
-.count{font-size:20px;font-weight:600;margin-bottom:12px}
-.count.late{color:#ff453a}
-.bar{height:6px;background:var(--line);border-radius:3px;margin-bottom:16px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
-.item{display:flex;align-items:center;gap:12px;background:var(--card);padding:14px;border-radius:12px;margin-bottom:8px;width:100%;border:0;color:var(--text);font:inherit;text-align:left}
+body{margin:0;background:var(--bg);color:var(--text);font:1rem -apple-system,system-ui,sans-serif;padding:env(safe-area-inset-top) 16px 0}
+main{padding-bottom:100px}
+h1{margin:14px 0 6px;font-size:1.8rem}h2{margin:8px 0;font-size:1.6rem}
+.meta,small{color:var(--dim)}.bad{color:var(--r)}.ok{color:var(--g)}
+button{font:inherit;color:var(--text)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;color:var(--dim);padding:12px 0;font-size:.8rem}nav button.on{color:var(--g)}
+.tabs,.seg{display:flex;gap:8px;overflow-x:auto;padding:12px 0 8px}
+.tab{flex:none;padding:8px 14px;border-radius:20px;background:var(--card);color:var(--dim);border:0}.tab.on{background:var(--g);color:#000;font-weight:600}
+.seg{background:var(--card);border-radius:10px;padding:3px;gap:2px;margin:16px 0}.seg button{flex:1;border:0;background:none;padding:7px;border-radius:8px;color:var(--dim)}.seg button.on{background:var(--line);color:var(--text)}
+.item{display:flex;align-items:center;gap:12px;background:var(--card);padding:14px;border-radius:12px;margin-bottom:8px;width:100%;border:0;text-align:left}
+.item.c{justify-content:center;font-weight:600}
 .box{width:24px;height:24px;border-radius:50%;border:2px solid var(--dim);flex:none;display:grid;place-items:center}
-.item.done .box{background:var(--accent);border-color:var(--accent)}
-.item.done .box::after{content:"✓";color:#000;font-size:14px;font-weight:700}
-.item.done span{color:var(--dim);text-decoration:line-through}
-.link{background:none;border:0;color:var(--accent);font:inherit;padding:12px 0}
-label{display:block;color:var(--dim);font-size:13px;margin:12px 0 4px}
-input,textarea{width:100%;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
-textarea{min-height:140px}
+.item.done .box{background:var(--g);border-color:var(--g)}.item.done .box::after{content:"✓";color:#000;font-size:14px;font-weight:700}
+.item.done span{color:var(--dim);text-decoration:line-through}.item small{margin-left:auto}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:10px 0 14px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
+.count{font-size:1.15rem;margin-top:8px}
+.link{background:none;border:0;color:var(--g);padding:12px 0;display:block}.link.bad{color:var(--r)}
+.ringbtn{position:relative;display:block;width:240px;max-width:80%;margin:10px auto;background:none;border:0;padding:0}
+.rc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:2rem}.rc small{font-size:.8rem}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:.85rem;color:var(--dim)}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.stats{background:var(--card);border-radius:12px;padding:14px;margin-top:14px}.stats b{font-size:1.6rem;display:block}
+.focus{background:var(--card);border-radius:16px;padding:20px;text-align:center;margin-top:12px}.big{font-size:3.2rem;font-weight:700;margin:12px 0}
+.banner{background:var(--g);color:#000;border-radius:12px;padding:12px;font-weight:600;margin-top:10px}
+label{display:block;color:var(--dim);font-size:.8rem;margin:12px 0 4px}
+input,textarea,select{width:100%;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
+textarea{min-height:90px}
 .row{display:flex;gap:10px}.row>div{flex:1}
+.srow{display:flex;gap:4px;margin-bottom:6px}.srow input:first-child{flex:1}.srow input:nth-child(2){width:62px}.srow button{background:var(--card);border:0;border-radius:8px;width:34px}
+.chip{width:38px;height:38px;border-radius:50%;border:0;background:var(--card);color:var(--dim)}.chip.on{background:var(--g);color:#000}.days{display:flex;gap:6px}
 </style>
 </head>
 <body>
-<div class="tabs" id="tabs"></div>
-<div id="main"></div>
+<main id="main"></main>
+<nav><button data-a="nav" data-v="dash" id="n-dash">◔<br>Dashboard</button><button data-a="nav" data-v="today" id="n-today">☑<br>Today</button><button data-a="nav" data-v="set" id="n-set">⚙<br>Settings</button></nav>
 <script>
-const DEFAULTS=[
- {id:"morning",name:"Morning",start:"06:30",deadline:"08:30",dlLabel:"Leave for office",
-  steps:["Drink water","Brush & shower","Get dressed","Pack laptop & charger","Breakfast","Keys, wallet, phone"]},
- {id:"pregym",name:"Pre-Gym",start:"17:30",deadline:"18:30",dlLabel:"Leave for gym",
-  steps:["Change into gym clothes","Pre-workout snack","Fill water bottle","Pack gym bag","Earphones charged"]},
- {id:"postgym",name:"Post-Gym",start:"20:00",deadline:"22:30",dlLabel:"Be in bed",
-  steps:["Shower","Dinner","Prep tomorrow's bag & clothes","Charge devices","Phone away, lights out"]}
-];
-const $=s=>document.querySelector(s);
-const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
-const mins=t=>{const[h,m]=t.split(":").map(Number);return h*60+m};
-const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
-const load=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))||f}catch{return f}};
-const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-
-let routines=load("routines",DEFAULTS);
-let done=load("done",{});            // {date:{routineId:[idx,...]}}
-let current=null, editing=false;
-
-function autoPick(){
-  const n=nowMin();
-  const sorted=[...routines].sort((a,b)=>mins(a.start)-mins(b.start));
-  let pick=sorted[sorted.length-1];           // before first start => last routine (wrap)
-  for(const r of sorted) if(mins(r.start)<=n) pick=r;
-  return pick.id;
-}
-function doneSet(id){return new Set((done[today()]||{})[id]||[])}
-function toggle(id,i){
-  const day=done[today()]={...(done[today()]||{})};   // keep only today
-  done={[today()]:day};
-  const s=new Set(day[id]||[]); s.has(i)?s.delete(i):s.add(i);
-  day[id]=[...s]; save("done",done); render();
-}
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const P=n=>String(n).padStart(2,"0"),iso=d=>d.getFullYear()+"-"+P(d.getMonth()+1)+"-"+P(d.getDate());
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const mins=t=>{const[h,m]=t.split(":").map(Number);return h*60+m},nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const fmt=m=>{m=((m%1440)+1440)%1440;return P(Math.floor(m/60))+":"+P(m%60)},avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const load=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))||f}catch{return f}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const ALL=[0,1,2,3,4,5,6],S=(t,m=0)=>({t,m}),COL=["#ff375f","#30d158","#0a84ff","#ffd60a","#bf5af2","#64d2ff"];
+const DEF=[
+{id:"morning",name:"Morning",start:"06:30",deadline:"08:30",dl:"Leave for office",days:ALL,steps:[S("Drink water",1),S("Brush & shower",15),S("Get dressed",10),S("Pack laptop & charger",3),S("Breakfast",15),S("Keys, wallet, phone",1)]},
+{id:"pregym",name:"Pre-Gym",start:"17:30",deadline:"18:30",dl:"Leave for gym",days:ALL,steps:[S("Change into gym clothes",5),S("Pre-workout snack",10),S("Fill water bottle",2),S("Pack gym bag",5),S("Earphones charged",1)]},
+{id:"postgym",name:"Post-Gym",start:"20:00",deadline:"21:30",dl:"Dinner done",days:ALL,steps:[S("Shower",15),S("Dinner",30),S("Laundry / gym clothes away",5)]},
+{id:"bed",name:"Wind-down",start:"21:45",deadline:"23:00",dl:"Lights out",days:ALL,steps:[S("Prep tomorrow's bag & clothes",10),S("Charge devices",2),S("Phone away",1),S("Read / unwind",20)]}];
+let R=load("rt2",null)||(load("routines",null)||DEF).map(r=>({...r,dl:r.dl||r.dlLabel||"Deadline",days:r.days||ALL,steps:r.steps.map(s=>typeof s=="string"?S(s):s)}));
+let L=load("log2",{}),ST=load("set2",{theme:"auto",size:1});
+let view="dash",rid=null,range="W",focus=false,timer=null,draft=null,isNew=false;
+const tk=()=>iso(new Date()),sched=()=>R.filter(r=>r.days.includes(new Date().getDay()));
+const ent=id=>(L[tk()]||{})[id],cnt=id=>(ent(id)?.d.length)||0,doneSet=id=>new Set(ent(id)?.d||[]),tot=r=>r.steps.reduce((a,s)=>a+s.m,0);
+const first=()=>Object.keys(L).sort()[0]||tk();
+function autoPick(rs){const n=nowMin(),s=[...rs].sort((a,b)=>mins(a.start)-mins(b.start));let p=s[s.length-1];for(const r of s)if(mins(r.start)<=n)p=r;return p.id}
+function dayPct(ds){
+ if(ds===tk()){let d=0,n=0;sched().forEach(r=>{n+=r.steps.length;d+=Math.min(cnt(r.id),r.steps.length)});return n?d/n*100:null}
+ const e=L[ds];if(e){let d=0,n=0;for(const k in e){d+=e[k].d.length;n+=e[k].n}return n?d/n*100:0}
+ return ds>=first()?0:null}
+function streak(){let n=0;for(let i=0;i<400;i++){const v=dayPct(iso(addDays(new Date(),-i)));if(v==null)break;if(v>=80)n++;else if(i>0)break}return n}
+function avgTimes(){const o=[];R.forEach(r=>{const a=[];for(let i=0;i<30;i++){const e=(L[iso(addDays(new Date(),-i))]||{})[r.id];if(e&&e.s&&e.f)a.push((e.f-e.s)/60000)}if(a.length)o.push(esc(r.name)+" "+Math.round(avg(a))+"m")});return o.join(" · ")}
+function series(){const t=new Date(),o=[];
+ if(range=="W"||range=="M"){const n=range=="W"?7:30;for(let i=n-1;i>=0;i--){const d=addDays(t,-i);o.push({l:range=="W"?"SMTWTFS"[d.getDay()]:(i%5==0?d.getDate():""),v:dayPct(iso(d))})}}
+ else if(range=="6M"){for(let w=25;w>=0;w--){const v=[];for(let i=0;i<7;i++){const x=dayPct(iso(addDays(t,-w*7-i)));if(x!=null)v.push(x)}const d=addDays(t,-w*7);o.push({l:w%5==0?d.getDate()+"/"+(d.getMonth()+1):"",v:v.length?avg(v):null})}}
+ else for(let m=11;m>=0;m--){const f=new Date(t.getFullYear(),t.getMonth()-m,1),dim=new Date(f.getFullYear(),f.getMonth()+1,0).getDate(),v=[];for(let i=1;i<=dim;i++){const d=new Date(f.getFullYear(),f.getMonth(),i);if(d>t)break;const x=dayPct(iso(d));if(x!=null)v.push(x)}o.push({l:"JFMAMJJASOND"[f.getMonth()],v:v.length?avg(v):null})}
+ return o}
+function chart(s){const n=s.length,w=340/n;let h="";s.forEach((b,i)=>{const bh=Math.max(2,(b.v||0)*1.05);h+=`<rect x="${i*w+w*.15}" y="${108-bh}" width="${w*.7}" height="${bh}" rx="3" fill="${b.v==null?"var(--line)":"var(--g)"}"/>`;if(b.l!=="")h+=`<text x="${i*w+w/2}" y="127" text-anchor="middle" font-size="10" fill="var(--dim)">${b.l}</text>`});return `<svg viewBox="0 0 340 132" width="100%">${h}</svg>`}
+function ring(rs){let s="";rs.slice(0,6).forEach((r,k)=>{const rad=88-k*14,C=2*Math.PI*rad,p=r.steps.length?Math.min(1,cnt(r.id)/r.steps.length):0;s+=`<circle cx="100" cy="100" r="${rad}" fill="none" stroke="${COL[k]}" stroke-opacity=".2" stroke-width="11"/><circle cx="100" cy="100" r="${rad}" fill="none" stroke="${COL[k]}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 100 100)"/>`});return s}
+function vDash(){
+ const rs=sched(),T=rs.reduce((a,r)=>a+r.steps.length,0),D=rs.reduce((a,r)=>a+Math.min(cnt(r.id),r.steps.length),0),p=T?Math.round(D/T*100):0,s=series(),vs=s.filter(b=>b.v!=null).map(b=>b.v);
+ return `<h1>Dashboard</h1><button class="ringbtn" data-a="nav" data-v="today"><svg viewBox="0 0 200 200">${ring(rs)}</svg><div class="rc"><b>${p}%</b><small>Today</small></div></button>
+ <div class="legend">${rs.map((r,k)=>`<span><i style="background:${COL[k%6]}"></i>${esc(r.name)} ${r.steps.length?Math.round(Math.min(cnt(r.id),r.steps.length)/r.steps.length*100):0}%</span>`).join("")}</div>
+ <div class="seg">${["D","W","M","6M","Y"].map(x=>`<button class="${x==range?"on":""}" data-a="range" data-v="${x}">${x}</button>`).join("")}</div>
+ ${range=="D"?rs.map(r=>{const q=r.steps.length?Math.round(Math.min(cnt(r.id),r.steps.length)/r.steps.length*100):0;return `<div>${esc(r.name)} <small>${q}%</small><div class="bar"><i style="width:${q}%"></i></div></div>`}).join(""):chart(s)+`<p class="meta">Average ${vs.length?Math.round(avg(vs)):0}% per day</p>`}
+ <div class="stats"><b>${streak()}</b><small>day streak (days at 80%+)</small></div>
+ <p class="meta">Avg time, last 30 days: ${avgTimes()||"no data yet"}</p>`}
+function slackHtml(r){const t=tot(r);if(!t){const l=mins(r.deadline)-nowMin();return l>=0?l+"m until "+esc(r.dl.toLowerCase()):`<span class="bad">${-l}m past ${esc(r.dl.toLowerCase())}</span>`}
+ const ds=doneSet(r.id),rem=r.steps.reduce((a,s,i)=>a+(ds.has(i)?0:s.m),0),left=mins(r.deadline)-nowMin()-rem;
+ return `<b class="${left<0?"bad":"ok"}">${left<0?"Behind by "+-left+"m":"On track · "+left+"m buffer"}</b><br><small>Start by ${fmt(mins(r.deadline)-t)} · ${rem}m of tasks left · ${esc(r.dl)} ${r.deadline}</small>`}
+function vToday(){
+ const rs=sched();if(!rs.length)return `<h1>Today</h1><p class="meta">No routines scheduled today.</p>`;
+ if(!rs.find(r=>r.id==rid))rid=autoPick(rs);
+ const r=rs.find(x=>x.id==rid),ds=doneSet(r.id),e=ent(r.id),all=ds.size>=r.steps.length&&r.steps.length>0,nx=r.steps.findIndex((s,i)=>!ds.has(i)),pct=r.steps.length?Math.round(ds.size/r.steps.length*100):0;
+ let body="";
+ if(focus&&nx>=0){const st=r.steps[nx],tm=timer&&timer.rid==r.id&&timer.i==nx;body=`<div class="focus"><small>Step ${nx+1} of ${r.steps.length}</small><h2>${esc(st.t)}</h2>${st.m?(tm?`<div class="big" id="tm"></div>`:`<button class="item c" data-a="start" data-v="${nx}">▶ Start ${st.m}m timer</button>`):""}<button class="item c" data-a="step" data-v="${nx}">Done ✓</button></div>`}
+ else body=r.steps.map((s,i)=>`<button class="item ${ds.has(i)?"done":""}" data-a="step" data-v="${i}"><div class="box"></div><span>${esc(s.t)}</span>${s.m?`<small>${s.m}m</small>`:""}</button>`).join("");
+ return `<div class="tabs">${rs.map(x=>`<button class="tab ${x.id==rid?"on":""}" data-a="tab" data-v="${x.id}">${esc(x.name)}</button>`).join("")}</div>
+ <h1>${esc(r.name)}</h1><div class="meta">${r.start} start</div><div class="count" id="slack">${slackHtml(r)}</div><div class="bar"><i style="width:${pct}%"></i></div>
+ ${all&&e&&e.f?`<div class="banner">🎉 ${esc(r.name)} complete${e.s?" in "+Math.max(1,Math.round((e.f-e.s)/60000))+"m":""}</div>`:""}
+ <button class="link" data-a="focus">${focus?"Show full list":"Focus on current step"}</button>${body}`}
+function vSet(){return `<h1>Settings</h1><label>Routines</label>${R.map(r=>`<button class="item" data-a="edit" data-v="${r.id}"><span>${esc(r.name)}</span><small>${r.start}–${r.deadline}</small></button>`).join("")}
+ <button class="link" data-a="new">+ New routine</button>
+ <label>Theme</label><select data-set="theme">${["auto","dark","light"].map(x=>`<option ${ST.theme==x?"selected":""}>${x}</option>`).join("")}</select>
+ <label>Text size</label><select data-set="size">${[[.9,"Small"],[1,"Normal"],[1.15,"Large"],[1.3,"Extra large"]].map(([v,n])=>`<option value="${v}" ${ST.size==v?"selected":""}>${n}</option>`).join("")}</select>
+ <label>Backup (export copies to clipboard; paste here and tap Import to restore)</label><textarea id="bk"></textarea>
+ <div class="row"><button class="item c" data-a="exp">Export</button><button class="item c" data-a="imp">Import</button></div>`}
+function vEdit(){const r=draft;return `<h1>Edit</h1><label>Name</label><input data-f="name" value="${esc(r.name)}">
+ <div class="row"><div><label>Starts</label><input type="time" data-f="start" value="${r.start}"></div><div><label>Deadline</label><input type="time" data-f="deadline" value="${r.deadline}"></div></div>
+ <label>Deadline label</label><input data-f="dl" value="${esc(r.dl)}">
+ <label>Days</label><div class="days">${"SMTWTFS".split("").map((d,i)=>`<button class="chip ${r.days.includes(i)?"on":""}" data-a="day" data-v="${i}">${d}</button>`).join("")}</div>
+ <label>Steps: name and minutes</label>${r.steps.map((s,i)=>`<div class="srow"><input data-s="${i}" data-k="t" value="${esc(s.t)}"><input data-s="${i}" data-k="m" type="number" min="0" value="${s.m}"><button data-a="up" data-v="${i}">↑</button><button data-a="dn" data-v="${i}">↓</button><button data-a="rm" data-v="${i}">✕</button></div>`).join("")}
+ <button class="link" data-a="adds">+ Add step</button><button class="item c" data-a="save">Save</button><button class="link" data-a="dup">Duplicate routine</button><button class="link bad" data-a="del">Delete routine</button><button class="link" data-a="cancel">Cancel</button>`}
 function render(){
-  if(!current||!routines.find(r=>r.id===current)) current=autoPick();
-  $("#tabs").innerHTML=routines.map(r=>`<button class="tab ${r.id===current?"on":""}" data-id="${r.id}">${r.name}</button>`).join("");
-  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{current=b.dataset.id;editing=false;render()});
-  editing?renderEdit():renderView();
-}
-function renderView(){
-  const r=routines.find(x=>x.id===current), ds=doneSet(r.id);
-  const pct=r.steps.length?Math.round(ds.size/r.steps.length*100):0;
-  $("#main").innerHTML=`
-   <h1>${r.name}</h1>
-   <div class="meta">${r.start} start · ${r.dlLabel} at ${r.deadline}</div>
-   <div class="count" id="cd"></div>
-   <div class="bar"><i style="width:${pct}%"></i></div>
-   ${r.steps.map((s,i)=>`<button class="item ${ds.has(i)?"done":""}" data-i="${i}"><div class="box"></div><span>${s}</span></button>`).join("")}
-   <button class="link" id="edit">Edit routines</button>`;
-  document.querySelectorAll(".item").forEach(b=>b.onclick=()=>toggle(r.id,+b.dataset.i));
-  $("#edit").onclick=()=>{editing=true;render()};
-  tick();
-}
-function tick(){
-  const r=routines.find(x=>x.id===current), el=$("#cd"); if(!el||!r) return;
-  const left=mins(r.deadline)-nowMin();
-  if(left>=0){const h=Math.floor(left/60),m=left%60;el.className="count";el.textContent=`${h?h+"h ":""}${m}m until ${r.dlLabel.toLowerCase()}`}
-  else{el.className="count late";el.textContent=`${-left}m past ${r.dlLabel.toLowerCase()} time`}
-}
-function renderEdit(){
-  const r=routines.find(x=>x.id===current);
-  $("#main").innerHTML=`
-   <h1>Edit</h1>
-   <label>Name</label><input id="n" value="${r.name}">
-   <div class="row"><div><label>Starts at</label><input id="s" type="time" value="${r.start}"></div>
-   <div><label>Deadline</label><input id="d" type="time" value="${r.deadline}"></div></div>
-   <label>Deadline label</label><input id="l" value="${r.dlLabel}">
-   <label>Steps (one per line)</label><textarea id="t">${r.steps.join("\n")}</textarea>
-   <button class="item" id="save" style="justify-content:center;margin-top:16px">Save</button>
-   <button class="link" id="add">+ New routine</button>
-   <button class="link" id="del" style="color:#ff453a">Delete this routine</button>
-   <button class="link" id="back">Cancel</button>`;
-  $("#save").onclick=()=>{r.name=$("#n").value.trim()||r.name;r.start=$("#s").value||r.start;r.deadline=$("#d").value||r.deadline;
-    r.dlLabel=$("#l").value.trim()||r.dlLabel;r.steps=$("#t").value.split("\n").map(x=>x.trim()).filter(Boolean);
-    save("routines",routines);editing=false;render()};
-  $("#add").onclick=()=>{const id="r"+Date.now();routines.push({id,name:"New",start:"12:00",deadline:"13:00",dlLabel:"Deadline",steps:["First step"]});
-    save("routines",routines);current=id;render()};
-  $("#del").onclick=()=>{if(routines.length>1&&confirm("Delete?")){routines=routines.filter(x=>x.id!==r.id);save("routines",routines);current=null;editing=false;render()}};
-  $("#back").onclick=()=>{editing=false;render()};
-}
-setInterval(tick,30000);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!editing){current=autoPick();render()}});
+ document.documentElement.dataset.t=ST.theme;document.documentElement.style.fontSize=16*ST.size+"px";
+ $("#main").innerHTML={dash:vDash,today:vToday,set:vSet,edit:vEdit}[view]();
+ ["dash","today","set"].forEach(k=>$("#n-"+k).className=(view==k||(view=="edit"&&k=="set"))?"on":"");tickUI()}
+let AC;const unlock=()=>{try{AC=AC||new(window.AudioContext||webkitAudioContext)();AC.resume()}catch{}};
+function beep(n=1){try{unlock();for(let i=0;i<n;i++){const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);o.frequency.value=880;g.gain.value=.2;o.start(AC.currentTime+i*.3);o.stop(AC.currentTime+i*.3+.15)}}catch{}try{navigator.vibrate&&navigator.vibrate(n>1?[200,100,200]:200)}catch{}}
+function tickUI(){
+ if(timer&&!timer.fired&&Date.now()>=timer.end){timer.fired=1;beep(3)}
+ const t=$("#tm");if(t&&timer){const s=Math.max(0,Math.round((timer.end-Date.now())/1000));t.textContent=Math.floor(s/60)+":"+P(s%60)}
+ const sl=$("#slack"),r=R.find(x=>x.id==rid);if(sl&&r)sl.innerHTML=slackHtml(r)}
+function toggle(r,i){
+ const day=L[tk()]=L[tk()]||{},e=day[r.id]=day[r.id]||{d:[]};e.n=r.steps.length;const k=e.d.indexOf(i);
+ if(k<0){e.d.push(i);if(!e.s)e.s=Date.now();if(e.d.length>=e.n){e.f=Date.now();beep(2)}}else{e.d.splice(k,1);delete e.f}
+ if(timer&&timer.rid==r.id)timer=null;save("log2",L);render()}
+function saveR(){save("rt2",R)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v,r=R.find(x=>x.id==rid);
+ if(a=="nav"){view=v;if(v!="today")rid=rid}
+ else if(a=="tab"){rid=v}
+ else if(a=="step")toggle(r,+v)
+ else if(a=="range")range=v
+ else if(a=="focus")focus=!focus
+ else if(a=="start"){unlock();timer={rid:r.id,i:+v,end:Date.now()+r.steps[+v].m*60000}}
+ else if(a=="edit"){draft=JSON.parse(JSON.stringify(R.find(x=>x.id==v)));isNew=false;view="edit"}
+ else if(a=="new"){draft={id:"r"+Date.now(),name:"New routine",start:"12:00",deadline:"13:00",dl:"Deadline",days:[...ALL],steps:[S("First step",5)]};isNew=true;view="edit"}
+ else if(a=="day"){const d=draft.days,k=d.indexOf(+v);k<0?d.push(+v):d.splice(k,1)}
+ else if(a=="adds")draft.steps.push(S("",0))
+ else if(a=="rm")draft.steps.splice(+v,1)
+ else if(a=="up"||a=="dn"){const i=+v,j=a=="up"?i-1:i+1,s=draft.steps;if(j>=0&&j<s.length)[s[i],s[j]]=[s[j],s[i]]}
+ else if(a=="save"){draft.steps=draft.steps.filter(s=>s.t.trim());if(!draft.days.length)draft.days=[...ALL];const k=R.findIndex(x=>x.id==draft.id);k<0?R.push(draft):R[k]=draft;saveR();rid=draft.id;view="set"}
+ else if(a=="dup"){R.push({...JSON.parse(JSON.stringify(draft)),id:"r"+Date.now(),name:draft.name+" copy"});saveR();view="set"}
+ else if(a=="del"){if(R.length>1&&confirm("Delete this routine?")){R=R.filter(x=>x.id!=draft.id);saveR();rid=null;view="set"}}
+ else if(a=="cancel")view="set"
+ else if(a=="exp"){const j=JSON.stringify({R,L,ST});$("#bk").value=j;try{navigator.clipboard.writeText(j)}catch{};return}
+ else if(a=="imp"){try{const o=JSON.parse($("#bk").value);if(o.R&&o.L){R=o.R;L=o.L;ST=o.ST||ST;saveR();save("log2",L);save("set2",ST);rid=null;alert("Imported")}}catch{alert("Invalid backup")}}
+ render()});
+document.addEventListener("input",e=>{const i=e.target,d=i.dataset;
+ if(d.f)draft[d.f]=i.value;
+ else if(d.s!=null){const s=draft.steps[+d.s];d.k=="t"?s.t=i.value:s.m=Math.max(0,+i.value||0)}
+ else if(d.set){ST[d.set]=d.set=="size"?+i.value:i.value;save("set2",ST);render()}});
+setInterval(tickUI,1000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&view=="today"){rid=null;render()}else if(!document.hidden&&view=="dash")render()});
 render();
-if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
 </html>
